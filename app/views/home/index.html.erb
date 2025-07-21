@@ -1,0 +1,66 @@
+<div class="home-container">
+  <header class="home-header">
+    <h1 class="main-title"><%= @title %></h1>
+    <p class="subtitle"><%= @subtitle %></p>
+  </header>
+
+  <main class="home-main">
+    <section class="features-section">
+      <h2>主な機能</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>⚡ Vite.js</h3>
+          <p>高速なビルドとHot Module Replacementによる開発体験</p>
+        </div>
+        <div class="feature-card">
+          <h3>🛤️ Rails 8.0</h3>
+          <p>最新のRuby on Railsフレームワークによる堅牢なバックエンド</p>
+        </div>
+        <div class="feature-card">
+          <h3>🔒 セキュリティ</h3>
+          <p>Content Security PolicyとBrakemanによるセキュリティ対策</p>
+        </div>
+        <div class="feature-card">
+          <h3>📱 モダンUI</h3>
+          <p>レスポンシブデザインとモダンなフロントエンド技術</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="getting-started">
+      <h2>開発を始める</h2>
+      <div class="commands-list">
+        <div class="command-item">
+          <code>bin/dev</code>
+          <span>開発サーバーを起動（Rails + Vite）</span>
+        </div>
+        <div class="command-item">
+          <code>bin/rails test</code>
+          <span>テストスイートを実行</span>
+        </div>
+        <div class="command-item">
+          <code>bin/vite build</code>
+          <span>プロダクション用アセットをビルド</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-section">
+      <h2>システム状態</h2>
+      <div class="status-info">
+        <div class="status-item">
+          <span class="status-label">Rails環境:</span>
+          <span class="status-value"><%= Rails.env %></span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Rails バージョン:</span>
+          <span class="status-value"><%= Rails::VERSION::STRING %></span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">現在時刻:</span>
+          <span class="status-value" id="current-time"><%= Time.current.strftime("%Y-%m-%d %H:%M:%S") %></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,4 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import {
+  Avatar,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Container,
+  Grid,
+  Paper,
+  Typography
+} from '@mui/material';
+
 
 interface HomePageProps {
   title?: string;
@@ -43,85 +56,206 @@ const HomePage: React.FC<HomePageProps> = ({
   ];
 
   const commands = [
-    { code: "bin/dev", description: "開発サーバーを起動（Rails + Vite）" },
-    { code: "bin/rails test", description: "テストスイートを実行" },
-    { code: "bin/vite build", description: "プロダクション用アセットをビルド" }
+    { 
+      code: "bin/dev", 
+      description: "開発サーバーを起動（Rails + Vite）",
+      icon: "🚀",
+      color: "#4caf50"
+    },
+    { 
+      code: "bin/rails test", 
+      description: "テストスイートを実行",
+      icon: "🧪",
+      color: "#2196f3"
+    },
+    { 
+      code: "bin/vite build", 
+      description: "プロダクション用アセットをビルド",
+      icon: "📦",
+      color: "#ff9800"
+    }
   ];
 
   return (
-    <div className="home-container">
-      <header className="home-header">
-        <h1 className="main-title">{title}</h1>
-        <p className="subtitle">{subtitle}</p>
-      </header>
+    <Container maxWidth="lg">
+      <Box sx={{ py: 4 }}>
+        <Box sx={{ textAlign: 'center', mb: 4 }}>
+          <Typography variant="h3" component="h1" gutterBottom color="primary">
+            {title}
+          </Typography>
+          <Typography variant="h6" color="text.secondary">
+            {subtitle}
+          </Typography>
+        </Box>
 
-      <main className="home-main">
-        <section className="features-section">
-          <h2>主な機能</h2>
-          <div className="features-grid">
+      <main>
+        <Box sx={{ mb: 6 }}>
+          <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 4, textAlign: 'center' }}>
+            主な機能
+          </Typography>
+          <Grid container spacing={3}>
             {features.map((feature, index) => (
-              <div key={index} className="feature-card">
-                <h3>{feature.icon} {feature.title}</h3>
-                <p>{feature.description}</p>
-              </div>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
+                <Card 
+                  sx={{ 
+                    height: '100%', 
+                    display: 'flex', 
+                    flexDirection: 'column',
+                    transition: 'transform 0.2s',
+                    '&:hover': {
+                      transform: 'translateY(-4px)',
+                      boxShadow: 3
+                    }
+                  }}
+                >
+                  <CardContent sx={{ flexGrow: 1, textAlign: 'center' }}>
+                    <Avatar 
+                      sx={{ 
+                        bgcolor: 'primary.main', 
+                        mx: 'auto', 
+                        mb: 2, 
+                        width: 56, 
+                        height: 56,
+                        fontSize: '1.5rem'
+                      }}
+                    >
+                      {feature.icon}
+                    </Avatar>
+                    <Typography variant="h6" component="h3" gutterBottom>
+                      {feature.title}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {feature.description}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Grid>
             ))}
-          </div>
-        </section>
+          </Grid>
+        </Box>
 
-        <section className="page-navigation" style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <h2>ページバリエーション</h2>
-          <button
+        <Box sx={{ textAlign: 'center', mb: 4 }}>
+          <Typography variant="h4" component="h2" gutterBottom>
+            ページバリエーション
+          </Typography>
+          <Button
+            variant="contained"
+            size="large"
             onClick={() => window.location.href = '/react'}
-            style={{
-              display: 'inline-block',
-              padding: '12px 24px',
-              background: '#667eea',
-              color: 'white',
-              textDecoration: 'none',
-              borderRadius: '8px',
-              fontWeight: '600',
-              margin: '1rem',
-              border: 'none',
-              cursor: 'pointer'
-            }}
+            sx={{ mt: 2 }}
           >
             🚀 React + TypeScript + MUI版を見る
-          </button>
-        </section>
+          </Button>
+        </Box>
 
-        <section className="getting-started">
-          <h2>開発を始める</h2>
-          <div className="commands-list">
+        <Box sx={{ mb: 6 }}>
+          <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 4, textAlign: 'center' }}>
+            開発を始める
+          </Typography>
+          <Grid container spacing={3}>
             {commands.map((command, index) => (
-              <div key={index} className="command-item">
-                <code>{command.code}</code>
-                <span>{command.description}</span>
-              </div>
+              <Grid size={{ xs: 12, md: 4 }} key={index}>
+                <Paper 
+                  sx={{ 
+                    p: 3, 
+                    height: '100%',
+                    display: 'flex', 
+                    alignItems: 'center',
+                    transition: 'all 0.2s',
+                    cursor: 'pointer',
+                    '&:hover': {
+                      bgcolor: 'action.hover',
+                      transform: 'translateY(-2px)',
+                      boxShadow: 4
+                    }
+                  }}
+                >
+                  <Avatar 
+                    sx={{ 
+                      bgcolor: command.color, 
+                      mr: 2,
+                      width: 48,
+                      height: 48
+                    }}
+                  >
+                    {command.icon}
+                  </Avatar>
+                  <Box sx={{ flexGrow: 1 }}>
+                    <Chip 
+                      label={command.code}
+                      variant="outlined"
+                      sx={{ 
+                        fontFamily: 'monospace', 
+                        fontWeight: 'bold',
+                        mb: 1
+                      }}
+                    />
+                    <Typography variant="body2" color="text.secondary">
+                      {command.description}
+                    </Typography>
+                  </Box>
+                </Paper>
+              </Grid>
             ))}
-          </div>
-        </section>
+          </Grid>
+        </Box>
 
-        <section className="status-section">
-          <h2>システム状態</h2>
-          <div className="status-info">
-            <div className="status-item">
-              <span className="status-label">フロントエンド:</span>
-              <span className="status-value">React + TypeScript</span>
-            </div>
-            <div className="status-item">
-              <span className="status-label">Rails バージョン:</span>
-              <span className="status-value">8.0</span>
-            </div>
-            <div className="status-item">
-              <span className="status-label">現在時刻:</span>
-              <span className="status-value" id="current-time">
-                {currentTime.toLocaleString('ja-JP')}
-              </span>
-            </div>
-          </div>
-        </section>
+        <Paper sx={{ p: 4 }}>
+          <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 3, textAlign: 'center' }}>
+            システム状態
+          </Typography>
+          <Grid container spacing={3}>
+            <Grid size={{ xs: 12, sm: 4 }}>
+              <Box sx={{ textAlign: 'center' }}>
+                <Avatar sx={{ bgcolor: 'success.main', mx: 'auto', mb: 1, width: 64, height: 64 }}>
+                  📱
+                </Avatar>
+                <Typography variant="h6" gutterBottom>フロントエンド</Typography>
+                <Chip 
+                  label="React + TypeScript + MUI" 
+                  color="success" 
+                  variant="outlined"
+                  sx={{ fontWeight: 'bold' }}
+                />
+              </Box>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 4 }}>
+              <Box sx={{ textAlign: 'center' }}>
+                <Avatar sx={{ bgcolor: 'error.main', mx: 'auto', mb: 1, width: 64, height: 64 }}>
+                  🛤️
+                </Avatar>
+                <Typography variant="h6" gutterBottom>Rails バージョン</Typography>
+                <Chip 
+                  label="8.0" 
+                  color="error" 
+                  variant="outlined"
+                  sx={{ fontWeight: 'bold' }}
+                />
+              </Box>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 4 }}>
+              <Box sx={{ textAlign: 'center' }}>
+                <Avatar sx={{ bgcolor: 'info.main', mx: 'auto', mb: 1, width: 64, height: 64 }}>
+                  ⏰
+                </Avatar>
+                <Typography variant="h6" gutterBottom>現在時刻</Typography>
+                <Chip 
+                  label={currentTime.toLocaleString('ja-JP')} 
+                  color="info" 
+                  variant="outlined"
+                  sx={{ 
+                    fontFamily: 'monospace',
+                    fontWeight: 'bold',
+                    minWidth: '200px'
+                  }}
+                />
+              </Box>
+            </Grid>
+          </Grid>
+        </Paper>
       </main>
-    </div>
+      </Box>
+    </Container>
   );
 };
 

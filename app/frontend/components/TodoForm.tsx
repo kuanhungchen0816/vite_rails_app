@@ -77,6 +77,7 @@ const TodoForm: React.FC<TodoFormProps> = ({ todo, isEdit = false }) => {
         method: method,
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
           'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
         },
         body: JSON.stringify({

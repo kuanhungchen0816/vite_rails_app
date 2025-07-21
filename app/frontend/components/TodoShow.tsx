@@ -67,6 +67,7 @@ const TodoShow: React.FC<TodoShowProps> = ({ todo: initialTodo }) => {
       const response = await fetch(`/todos/${todo.id}`, {
         method: 'DELETE',
         headers: {
+          'Accept': 'application/json',
           'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
         }
       });

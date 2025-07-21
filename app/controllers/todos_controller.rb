@@ -26,10 +26,10 @@ class TodosController < ApplicationController
     respond_to do |format|
       if @todo.save
         format.html { redirect_to @todo, notice: "Todo was successfully created." }
-        format.json { render :show, status: :created, location: @todo }
+        format.json { render json: @todo, status: :created }
       else
         format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @todo.errors, status: :unprocessable_entity }
+        format.json { render json: { errors: @todo.errors.full_messages }, status: :unprocessable_entity }
       end
     end
   end
@@ -39,10 +39,10 @@ class TodosController < ApplicationController
     respond_to do |format|
       if @todo.update(todo_params)
         format.html { redirect_to @todo, notice: "Todo was successfully updated." }
-        format.json { render :show, status: :ok, location: @todo }
+        format.json { render json: @todo, status: :ok }
       else
         format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @todo.errors, status: :unprocessable_entity }
+        format.json { render json: { errors: @todo.errors.full_messages }, status: :unprocessable_entity }
       end
     end
   end

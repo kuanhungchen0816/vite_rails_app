@@ -43,6 +43,7 @@ const TodoList: React.FC<TodoListProps> = ({ initialTodos = [] }) => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
           'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
         },
         body: JSON.stringify({
@@ -76,6 +77,7 @@ const TodoList: React.FC<TodoListProps> = ({ initialTodos = [] }) => {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
           'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
         },
         body: JSON.stringify({
@@ -104,6 +106,7 @@ const TodoList: React.FC<TodoListProps> = ({ initialTodos = [] }) => {
       const response = await fetch(`/todos/${id}`, {
         method: 'DELETE',
         headers: {
+          'Accept': 'application/json',
           'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
         }
       });

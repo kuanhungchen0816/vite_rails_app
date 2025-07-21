@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html>
+
   <head>
     <title><%= content_for(:title) || "Vite React Rails" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,7 +19,8 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app %>
     <%= vite_client_tag %>
-    <%= vite_javascript_tag 'application' %>
+    <%= vite_react_refresh_tag %>
+    <%= vite_javascript_tag 'application.tsx' %>
     <!--
       If using a TypeScript entrypoint file:
         vite_typescript_tag 'application'
@@ -36,4 +36,3 @@
   <body>
     <%= yield %>
   </body>
-</html>

@@ -1,4 +1,28 @@
-<div class="home-container">
+<div id="root" 
+     data-title="<%= @title %>" 
+     data-subtitle="<%= @subtitle %>">
+</div>
+
+<script type="application/json" id="page-data">
+  {
+    "title": "<%= @title %>",
+    "subtitle": "<%= @subtitle %>",
+    "railsEnv": "<%= Rails.env %>",
+    "railsVersion": "<%= Rails::VERSION::STRING %>"
+  }
+</script>
+
+<%= vite_javascript_tag 'home.tsx' %>
+
+
+
+
+
+
+
+
+<!-- 従来のERBバージョンも残す（表示しない） -->
+<div class="home-container" style="display: none;">
   <header class="home-header">
     <h1 class="main-title"><%= @title %></h1>
     <p class="subtitle"><%= @subtitle %></p>

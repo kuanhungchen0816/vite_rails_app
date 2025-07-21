@@ -1,0 +1,7 @@
+<div id="todo-show-root"></div>
+
+<script type="application/json" id="todo-data">
+  <%= @todo.to_json.html_safe %>
+</script>
+
+<%= vite_javascript_tag 'todo_show.tsx' %>

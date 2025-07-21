@@ -1,0 +1,9 @@
+<% content_for :title, "Editing todo" %>
+
+<div id="todo-form-root"></div>
+
+<script type="application/json" id="todo-data">
+  <%= @todo.to_json.html_safe %>
+</script>
+
+<%= vite_javascript_tag 'todo_edit.tsx' %>

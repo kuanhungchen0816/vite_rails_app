@@ -1,0 +1,9 @@
+<% content_for :title, "Todos" %>
+
+<div id="todos-root"></div>
+
+<script type="application/json" id="todos-data">
+  <%= @todos.to_json.html_safe %>
+</script>
+
+<%= vite_javascript_tag 'todos.tsx' %>

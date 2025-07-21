@@ -141,10 +141,10 @@ const HomePage: React.FC<HomePageProps> = ({
           <Button
             variant="contained"
             size="large"
-            onClick={() => window.location.href = '/react'}
+            onClick={() => window.location.href = '/todos'}
             sx={{ mt: 2 }}
           >
-            🚀 React + TypeScript + MUI版を見る
+            🚀 React + TypeScript + MUI版のTodoリストを見る
           </Button>
         </Box>
 

@@ -22,8 +22,3 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('✅ Todo Edit React Component Mounted!');
   }
 });
-
-// HMR対応
-if (import.meta.hot) {
-  import.meta.hot.accept();
-}

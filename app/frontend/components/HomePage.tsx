@@ -44,33 +44,33 @@ const HomePage: React.FC<HomePageProps> = ({
       description: "最新のRuby on Railsフレームワークによる堅牢なバックエンド"
     },
     {
-      icon: "🔒",
-      title: "セキュリティ",
-      description: "Content Security PolicyとBrakemanによるセキュリティ対策"
+      icon: "⚛️",
+      title: "React 19 + TypeScript",
+      description: "最新のReactとTypeScriptによる型安全なフロントエンド開発"
     },
     {
-      icon: "📱",
-      title: "モダンUI",
-      description: "React + TypeScriptによるモダンなフロントエンド技術"
+      icon: "🎨",
+      title: "Material-UI v5",
+      description: "GoogleのMaterial Designに基づいた美しいUIコンポーネント"
     }
   ];
 
   const commands = [
     { 
       code: "bin/dev", 
-      description: "開発サーバーを起動（Rails + Vite）",
+      description: "開発サーバーを起動（Rails + Vite HMR）",
       icon: "🚀",
       color: "#4caf50"
     },
     { 
       code: "bin/rails test", 
-      description: "テストスイートを実行",
+      description: "Rails テストスイートを実行",
       icon: "🧪",
       color: "#2196f3"
     },
     { 
-      code: "bin/vite build", 
-      description: "プロダクション用アセットをビルド",
+      code: "npm run build", 
+      description: "Viteでプロダクション用アセットをビルド",
       icon: "📦",
       color: "#ff9800"
     }
@@ -212,7 +212,7 @@ const HomePage: React.FC<HomePageProps> = ({
                 </Avatar>
                 <Typography variant="h6" gutterBottom>フロントエンド</Typography>
                 <Chip 
-                  label="React + TypeScript + MUI" 
+                  label="React 19 + TypeScript + MUI v5" 
                   color="success" 
                   variant="outlined"
                   sx={{ fontWeight: 'bold' }}
